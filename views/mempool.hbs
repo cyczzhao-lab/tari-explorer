@@ -26,9 +26,7 @@
     <tbody>
       {{#each this.body.inputs}}
         <tr>
-          <td style="vertical-align: top;"><i>Flags</i><br />
-            {{features.flags}}<hr /><i>Maturity</i><br />
-            {{features.maturity}}</td>
+          <td style="vertical-align: top;">{{>OutputFeatures features}}</td>
           <td style="vertical-align: top;">{{hex commitment}}</td>
           <td style="vertical-align: top;">{{hex hash}}</td>
           <td style="vertical-align: top;">{{hex script}}</td>
@@ -59,9 +57,7 @@
     <tbody>
       {{#each this.body.outputs}}
         <tr>
-          <td style="vertical-align: top;"><i>Flags</i><br />
-            {{features.flags}}<hr /><i>Maturity</i><br />
-            {{features.maturity}}</td>
+          <td style="vertical-align: top;">{{>OutputFeatures features}}</td>
           <td style="vertical-align: top;">{{hex commitment}}</td>
           <td style="width:850px;display:block;word-break:break-all;">{{
               range_proof

@@ -8,22 +8,59 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { downloadProtos, readPin } from "./protoPin.js";
+import { pathToFileURL } from "node:url";
+import { type ProtoPin, downloadProtos, readPin } from "./protoPin.js";
 
-async function main() {
-  const pin = readPin();
+export interface CheckProtoDriftOptions {
+  readPinFn?: () => ProtoPin;
+  downloadProtosFn?: (
+    pin: Pick<ProtoPin, "repo" | "protoPath">,
+    sha: string,
+    destDir: string,
+  ) => Promise<string[]>;
+  logger?: Pick<typeof console, "log" | "error">;
+}
+
+export interface CheckProtoDriftResult {
+  ok: boolean;
+  count: number;
+  problems: string[];
+}
+
+export async function checkProtoDrift(
+  options: CheckProtoDriftOptions = {},
+): Promise<CheckProtoDriftResult> {
+  const {
+    readPinFn = readPin,
+    downloadProtosFn = downloadProtos,
+    logger = console,
+  } = options;
+
+  const pin = readPinFn();
   const tmpDir = await fs.promises.mkdtemp(
     path.join(os.tmpdir(), "tari-proto-"),
   );
 
   try {
-    console.log(`Checking ${pin.protoPath} against ${pin.tag} (${pin.sha})`);
-    const upstream = await downloadProtos(pin, pin.sha, tmpDir);
-    const vendored = (await fs.promises.readdir(pin.protoPath))
-      .filter((n) => n.endsWith(".proto"))
-      .sort();
+    logger.log(`Checking ${pin.protoPath} against ${pin.tag} (${pin.sha})`);
+    const upstream = await downloadProtosFn(pin, pin.sha, tmpDir);
+
+    let vendored: string[] = [];
+    try {
+      vendored = (await fs.promises.readdir(pin.protoPath))
+        .filter((n) => n.endsWith(".proto"))
+        .sort();
+    } catch (err) {
+      if ((err as { code?: string }).code !== "ENOENT") {
+        throw err;
+      }
+    }
 
     const problems: string[] = [];
+
+    if (upstream.length === 0) {
+      problems.push(`no .proto files found upstream at ${pin.protoPath}`);
+    }
 
     for (const name of upstream) {
       if (!vendored.includes(name)) {
@@ -46,28 +83,42 @@ async function main() {
     }
 
     if (problems.length > 0) {
-      console.error(
+      logger.error(
         `\nVendored protos do not match ${pin.repo}@${pin.tag} (${pin.sha}):`,
       );
       for (const p of problems) {
-        console.error(`  - ${p}`);
+        logger.error(`  - ${p}`);
       }
-      console.error(
+      logger.error(
         "\nRun `npm run proto:refresh` to restore the pinned snapshot,",
       );
-      console.error(
+      logger.error(
         "or `npm run proto:refresh -- <ref>` to move the pin to a new release.",
       );
-      process.exit(1);
+      return { ok: false, count: upstream.length, problems };
     }
 
-    console.log(`OK: ${upstream.length} proto files match the pin.`);
+    logger.log(`OK: ${upstream.length} proto files match the pin.`);
+    return { ok: true, count: upstream.length, problems: [] };
   } finally {
     await fs.promises.rm(tmpDir, { recursive: true, force: true });
   }
 }
 
-main().catch((err) => {
-  console.error("Error:", (err as Error).message);
-  process.exit(1);
-});
+async function main() {
+  const result = await checkProtoDrift();
+  if (!result.ok) {
+    process.exit(1);
+  }
+}
+
+const isMainModule =
+  Boolean(process.argv[1]) &&
+  import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
+
+if (isMainModule) {
+  main().catch((err) => {
+    console.error("Error:", (err as Error).message);
+    process.exit(1);
+  });
+}

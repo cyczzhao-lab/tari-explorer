@@ -1,5 +1,9 @@
 <dd>
   <dl>
+    {{#if sidechain_id}}
+      <dt>Sidechain Public Key</dt>
+      <dd>{{hex sidechain_id.public_key}}</dd>
+    {{/if}}
     {{#if template_registration}}
       <dt>Template Registration</dt>
       <dd>{{>TemplateRegistration template_registration}}</dd>
@@ -7,6 +11,24 @@
     {{#if validator_node_registration}}
       <dt>Validator Node Registration</dt>
       <dd>{{>ValidatorNodeRegistration validator_node_registration}}</dd>
+    {{/if}}
+    {{#if validator_node_exit}}
+      <dt>Validator Node Exit</dt>
+      <dd>
+        <dl>
+          <dt>Public key</dt><dd>{{hex validator_node_exit.public_key}}</dd>
+          <dt>Signature</dt><dd>{{>Signature validator_node_exit.signature}}</dd>
+          {{#if validator_node_exit.max_epoch}}<dt>Max epoch</dt><dd>{{validator_node_exit.max_epoch}}</dd>{{/if}}
+        </dl>
+      </dd>
+    {{/if}}
+    {{#if confidential_output}}
+      <dt>Confidential Output Claim Public Key</dt>
+      <dd>{{hex confidential_output.claim_public_key}}</dd>
+    {{/if}}
+    {{#if eviction_proof}}
+      <dt>Eviction Proof</dt>
+      <dd>{{hex eviction_proof.proof.v1.command}}</dd>
     {{/if}}
   </dl>
 </dd>

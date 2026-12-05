@@ -47,32 +47,34 @@
   {{#if this.heights_not_found.length}}
     <table>
       <thead>
-      <tr>
-        <th style="text-align: left;">Block Height</th>
-      </tr>
+        <tr>
+          <th style="text-align: left;">Block Height</th>
+        </tr>
       </thead>
       <tbody>
-      {{#each this.heights_not_found}}
-        <tr>
-          <td>{{this}}</td>
-        </tr>
-      {{/each}}
+        {{#each this.heights_not_found}}
+          <tr>
+            <td>{{this}}</td>
+          </tr>
+        {{/each}}
       </tbody>
+    </table>
   {{/if}}
   {{#if this.hashes_not_found.length}}
     <table>
       <thead>
-      <tr>
-        <th style="text-align: left;">Block/Payref/Commitment/Output Hash</th>
-      </tr>
+        <tr>
+          <th style="text-align: left;">Block/Payref/Commitment/Output Hash</th>
+        </tr>
       </thead>
       <tbody>
-      {{#each this.hashes_not_found}}
-        <tr>
-          <td>{{this}}</td>
-        </tr>
-      {{/each}}
+        {{#each this.hashes_not_found}}
+          <tr>
+            <td>{{this}}</td>
+          </tr>
+        {{/each}}
       </tbody>
+    </table>
   {{/if}}
 {{else}}
   <h2>!!! No results found</h2>

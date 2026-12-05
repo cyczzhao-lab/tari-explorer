@@ -2,7 +2,7 @@
 <h2>{{title}}</h2>
 <p>
   {{#if prevLink}}
-    <a href="{{prevLink}}">&lt Block {{prevHeight}}</a>
+    <a href="{{prevLink}}">&lt; Block {{prevHeight}}</a>
   {{/if}}
   {{#if nextLink}}
     <a href="{{nextLink}}">Block {{nextHeight}} &gt;</a>
@@ -101,7 +101,7 @@
           <h2>Outputs({{outputs_length}})</h2>
           <p>
             {{#if outputsPrevLink}}
-              <a href="{{outputsPrevLink}}">&lt Outputs {{outputsPrev}}</a>
+              <a href="{{outputsPrevLink}}">&lt; Outputs {{outputsPrev}}</a>
             {{/if}}
             {{#if outputsNextLink}}
               <a href="{{outputsNextLink}}">Outputs {{outputsNext}} &gt;</a>
@@ -129,7 +129,7 @@
           <h2>Inputs({{inputs_length}})</h2>
           <p>
             {{#if inputsPrevLink}}
-              <a href="{{inputsPrevLink}}">&lt Inputs {{inputsPrev}}</a>
+              <a href="{{inputsPrevLink}}">&lt; Inputs {{inputsPrev}}</a>
             {{/if}}
             {{#if inputsNextLink}}
               <a href="{{inputsNextLink}}">Inputs {{inputsNext}} &gt;</a>
@@ -142,7 +142,7 @@
       {{#each inputs as |input|}}
         <tr>
           <td>
-            <h3>Input {{add @index ../inputsFrom}}</h4>
+            <h3>Input {{add @index ../inputsFrom}}</h3>
             {{>TransactionInput input}}
           </td>
         </tr>
@@ -157,7 +157,7 @@
           <h2>Kernels({{kernels_length}})</h2>
           <p>
             {{#if kernelsPrevLink}}
-              <a href="{{kernelsPrevLink}}">&lt Kernels {{kernelsPrev}}</a>
+              <a href="{{kernelsPrevLink}}">&lt; Kernels {{kernelsPrev}}</a>
             {{/if}}
             {{#if kernelsNextLink}}
               <a href="{{kernelsNextLink}}">Kernels {{kernelsNext}} &gt;</a>
@@ -170,7 +170,7 @@
       {{#each kernels as |kernel|}}
         <tr>
           <td>
-            <h3>Kernel {{add @index ../kernelsFrom}}</h4>
+            <h3>Kernel {{add @index ../kernelsFrom}}</h3>
             {{>TransactionKernel kernel}}
           </td>
         </tr>

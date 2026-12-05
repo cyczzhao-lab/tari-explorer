@@ -1,4 +1,6 @@
 <dl>
   <dt>Public key</dt><dd>{{hex public_key}}</dd>
   <dt>Signature</dt><dd>{{>Signature signature}}</dd>
+  {{#if (hex claim_public_key)}}<dt>Claim public key</dt><dd>{{hex claim_public_key}}</dd>{{/if}}
+  {{#if max_epoch}}<dt>Max epoch</dt><dd>{{max_epoch}}</dd>{{/if}}
 </dl>

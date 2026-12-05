@@ -5,10 +5,19 @@ Coinbase
 Burn
 {{/inline}}
 {{#*inline 3}}
-Validator Node Registation
+Validator Node Registration
 {{/inline}}
 {{#*inline 4}}
 Template Registration
+{{/inline}}
+{{#*inline 5}}
+Sidechain Checkpoint
+{{/inline}}
+{{#*inline 6}}
+Sidechain Proof
+{{/inline}}
+{{#*inline 7}}
+Validator Node Exit
 {{/inline}}
 <dl>
   <dt>Version</dt><dd>{{version}}</dd>
@@ -20,10 +29,10 @@ Template Registration
     {{/undefined}}
   </dd>
   <dt>Maturity</dt><dd>{{maturity}}</dd>
-  {{#if coinbase_extra.length}}<dt>Coinbase extra data</dt><dd>{{hex coinbase_extra}}</dd>{{/if}}
+  {{#if (hex coinbase_extra)}}<dt>Coinbase extra data</dt><dd>{{hex coinbase_extra}}</dd>{{/if}}
   {{#if sidechain_feature}}
     <dt>Sidechain Features</dt>
     {{>SideChainFeatures sidechain_feature}}
   {{/if}}
-  {{#if unique_id.length}}<dt>Unique id</dt><dd>{{hex unique_id}}</dd>{{/if}}
+  {{#if (hex unique_id)}}<dt>Unique id</dt><dd>{{hex unique_id}}</dd>{{/if}}
 </dl>
